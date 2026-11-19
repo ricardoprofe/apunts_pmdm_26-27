@@ -983,6 +983,129 @@
   
 
     
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5">
+        
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U04 Persistence with Room
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            U04 Persistence with Room
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U04%20Persistence%20with%20Room/U04.1%20Persistence%20with%20Room/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unit 4.1. Persistence with Room
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U04%20Persistence%20with%20Room/U04.2%20Room%20guided%20practice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unit 4.2. Room guided practice
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U04%20Persistence%20with%20Room/U04.3%20Relationships/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unit 4.3. Relationships with Room
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U04%20Persistence%20with%20Room/U04.4%20More/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unit 4.4. More about Android development
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -2918,6 +3041,7 @@ specify an alternative value when the variable is <em>null</em>.</p>
 <span class="n">println</span><span class="p">(</span><span class="n">mutableList</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="m">2</span><span class="p">))</span><span class="w"> </span><span class="c1">// prints false</span>
 </code></pre></div></td></tr></tbody></table></div>
 <p>Lists also provide many useful methods for manipulating and transforming the data, such as <code>filter</code>, <code>map</code>, <code>reduce</code>, <code>sort</code>, and more.</p>
+<p>The <strong>main difference between arrays and lists</strong> is that arrays have a fixed size, while lists can grow or shrink dynamically. Lists are more flexible and provide more functionality than arrays, but they may have a slightly higher overhead due to their dynamic nature.</p>
 <h3 id="93-sets">9.3 Sets</h3>
 <p>A set is an unordered collection of unique elements. You can create a set using the <code>setOf</code> function for an immutable set or the <code>mutableSetOf</code> function for a mutable set.</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -3042,6 +3166,7 @@ specify an alternative value when the variable is <em>null</em>.</p>
 </ul>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">numbers</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="n">num</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
+<p>Reference: <a href="https://kotlinlang.org/docs/collections-overview.html">Kotlin Collections Overview</a></p>
 <h2 id="10-exceptions-and-error-handling">10. Exceptions and error handling</h2>
 <p>Kotlin provides a robust mechanism for handling exceptions and errors using <code>try</code>, <code>catch</code>, and <code>finally</code> blocks.</p>
 <h3 id="101-try-catch-finally">10.1 try-catch-finally</h3>
@@ -3090,11 +3215,9 @@ specify an alternative value when the variable is <em>null</em>.</p>
 <h2 id="11-coroutines">11. Coroutines</h2>
 <p>Coroutines are a powerful feature in Kotlin that allows you to write asynchronous and non-blocking code in a sequential manner. They are lightweight threads that can be suspended and resumed without blocking the main thread.</p>
 <p>To use coroutines in your Kotlin project, you need to add the following dependencies to your <code>build.gradle</code> file:</p>
-<p></p><div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">implementation</span><span class="w"> </span><span class="err">'</span><span class="n">org</span><span class="p">.</span><span class="na">jetbrains</span><span class="p">.</span><span class="na">kotlinx</span><span class="p">:</span><span class="n">kotlinx</span><span class="o">-</span><span class="n">coroutines</span><span class="o">-</span><span class="n">core</span><span class="p">:</span><span class="m">1.5</span><span class="p">.</span><span class="m">2</span><span class="err">'</span>
-<span class="n">implementation</span><span class="w"> </span><span class="err">'</span><span class="n">org</span><span class="p">.</span><span class="na">jetbrains</span><span class="p">.</span><span class="na">kotlinx</span><span class="p">:</span><span class="n">kotlinx</span><span class="o">-</span><span class="n">coroutines</span><span class="o">-</span><span class="n">android</span><span class="p">:</span><span class="m">1.5</span><span class="p">.</span><span class="m">2</span><span class="err">'</span><span class="w"> </span><span class="c1">// For Android projects</span>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">implementation</span><span class="p">(</span><span class="s">"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9"</span><span class="p">)</span><span class="w"> </span>
 </code></pre></div></td></tr></tbody></table></div>
-Once you have added the dependencies, you can start using coroutines in your code. Here is a simple example of how to use coroutines:<p></p>
+<p>Once you have added the dependencies, you can start using coroutines in your code. Here is a simple example of how to use coroutines:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -3115,8 +3238,9 @@ Once you have added the dependencies, you can start using coroutines in your cod
 <span class="w">    </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="m">2000L</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
+<p>You can test the coroutine code in the Kotlin Playground: <a href="https://play.kotlinlang.org/#eyJ2ZXJzaW9uIjoiMi4yLjIxIiwiY29kZSI6ImltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuKlxuaW1wb3J0IGtvdGxpbi50aW1lLkR1cmF0aW9uLkNvbXBhbmlvbi5zZWNvbmRzO1xuXG5zdXNwZW5kIGZ1biBtYWluKCkgPSBjb3JvdXRpbmVTY29wZSB7XG4gICAgbGF1bmNoIHsgXG4gICAgICAgZGVsYXkoMS5zZWNvbmRzKVxuICAgICAgIHByaW50bG4oXCJLb3RsaW4gQ29yb3V0aW5lcyBXb3JsZCFcIikgXG4gICAgfVxuICAgIHByaW50bG4oXCJIZWxsb1wiKVxufSIsInBsYXRmb3JtIjoiamF2YSIsImFyZ3MiOiIiLCJjb21waWxlckFyZ3VtZW50cyI6e319">Kotlin Playground</a></p>
 <h3 id="111-runblocking">11.1 runBlocking</h3>
-<p>If we want to perform a synchronous operation blocking the main thread, we would do something like this:</p>
+<p>If we want to perform a <strong>synchronous operation blocking the main thread</strong>, we would do something like this:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
