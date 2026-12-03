@@ -958,7 +958,7 @@
 <p>Maintain the same version of KSP and Room to avoid compatibility issues in the TipTime app. If you make a new project, check the latest versions of KSP and Room in the official documentation and update the version numbers accordingly.</p>
 </div>
 <h2 id="2-create-the-entity">2. Create the Entity</h2>
-<p>In the <code>data</code> package, create a new Kotlin data class named <code>Tip</code> to represent the tip calculation entity. Annotate the class with <code>@Entity</code> and define the necessary fields:</p>
+<p>In the <code>data.tip</code> package, create a new Kotlin data class named <code>Tip</code> to represent the tip calculation entity. Annotate the class with <code>@Entity</code> and define the necessary fields:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -988,7 +988,7 @@
 <p>As you can see, we use annotations to define the table name. That means that Room will create and use a table named <code>tips</code> in the database.</p>
 <p>The <code>id</code> field is annotated with <code>@PrimaryKey</code> and set to auto-generate, so Room will automatically assign a unique ID to each tip calculation.</p>
 <h2 id="3-create-the-dao">3. Create the DAO</h2>
-<p>In the <code>data</code> package, create a new Kotlin interface named <code>TipDao</code>. Annotate the interface with <code>@Dao</code> and define methods for inserting and retrieving tip calculations:</p>
+<p>In the <code>data.tip</code> package, create a new Kotlin interface named <code>TipDao</code>. Annotate the interface with <code>@Dao</code> and define methods for inserting and retrieving tip calculations:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -1108,7 +1108,7 @@
 </div>
 <h2 id="5-create-the-repository">5. Create the Repository</h2>
 <p>A repository class abstracts access to multiple data sources. It mediates between the data layer and the rest of the app. It's not mandatory, but it's a good practice to use it.</p>
-<p>In the <code>data</code> package, create a new Kotlin class named <code>TipRepository</code>. Define the repository class as follows:</p>
+<p>In the <code>data.tip</code> package, create a new Kotlin class named <code>TipRepository</code>. Define the repository class as follows:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -1172,13 +1172,13 @@
 <span class="normal">24</span>
 <span class="normal">25</span>
 <span class="normal">26</span>
-<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipTimeViewModel.kt</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipViewModel.kt</span>
 <span class="k">import</span><span class="w"> </span><span class="nn">android.app.Application</span>
 <span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.AndroidViewModel</span>
 <span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.viewModelScope</span>
 <span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.launch</span>
 
-<span class="kd">class</span><span class="w"> </span><span class="nc">TipTimeViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">:</span><span class="w"> </span><span class="n">Application</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AndroidViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">TipViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">:</span><span class="w"> </span><span class="n">Application</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AndroidViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span>
 
 <span class="w">    </span><span class="c1">// Existing properties and methods</span>
 
@@ -1186,7 +1186,7 @@
 <span class="w">        </span><span class="n">TipDatabase</span><span class="p">.</span><span class="na">getDatabase</span><span class="p">(</span><span class="n">application</span><span class="p">).</span><span class="na">tipDao</span><span class="p">()</span>
 <span class="w">    </span><span class="p">)</span>
 
-<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">saveTipCalculation</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">saveTip</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">// Launch a coroutine in the ViewModel's scope</span>
 <span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">tip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tip</span><span class="p">(</span>
@@ -1201,7 +1201,7 @@
 <span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
 <h2 id="7-save-from-the-ui">7. Save from the UI</h2>
-<p>Finally, we need to call the <code>saveTipCalculation</code> method from the UI when the user wants to save a tip calculation. You can add a button in the UI that triggers this action.</p>
+<p>Finally, we need to call the <code>saveTip</code> method from the UI when the user wants to save a tip calculation. You can add a button in the UI that triggers this action.</p>
 <p>For example, in your Composable function, change the <code>onNextButtonClicked</code> lambda to call the save method:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -1220,9 +1220,9 @@
 
 <span class="n">composable</span><span class="p">(</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Routes</span><span class="p">.</span><span class="na">Start</span><span class="p">.</span><span class="na">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">TipTimeStartScreen</span><span class="p">(</span>
-<span class="w">        </span><span class="n">tipTimeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipTimeViewModel</span><span class="p">,</span>
+<span class="w">        </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TipViewModel</span><span class="p">,</span>
 <span class="w">        </span><span class="n">onNextButtonClicked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">saveTipCalculation</span><span class="p">()</span>
+<span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">saveTip</span><span class="p">()</span>
 <span class="w">            </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TipResult</span><span class="p">.</span><span class="na">name</span><span class="p">)</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
@@ -1235,7 +1235,7 @@
     actor User
 
     User-&gt;&gt;+EditScreen: Clicks "Save"/"Update" Button
-    EditScreen-&gt;&gt;+ViewModel: Calls saveTipCalculation()
+    EditScreen-&gt;&gt;+ViewModel: Calls saveTip()
 
     ViewModel-&gt;&gt;+Repository: Calls insertTip(tip) or updateTip(tip)
     Repository-&gt;&gt;+DAO: Calls insert(tip) or update(tip)
@@ -1487,7 +1487,9 @@
 <span class="normal">39</span>
 <span class="normal">40</span>
 <span class="normal">41</span>
-<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tiptime.viewmodels</span>
+<span class="normal">42</span>
+<span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//StartViewModel.kt</span>
+<span class="k">package</span><span class="w"> </span><span class="nn">com.example.tiptime.viewmodels</span>
 
 <span class="k">import</span><span class="w"> </span><span class="nn">android.app.Application</span>
 <span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.AndroidViewModel</span>
@@ -1519,7 +1521,7 @@
 
 <span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="err">{</span>
 <span class="w">        </span><span class="c1">// Timeout for keeping the flow active while there are no subscribers.</span>
-<span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">TIMEOUT_MILLIS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="n">_000L</span>
+<span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">TIMEOUT_MILLIS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="n">_000L</span><span class="w">  </span><span class="c1">//5 seconds</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
@@ -1574,7 +1576,7 @@
 <span class="normal">38</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipTimeLayout.kt</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">TipTimeLayout</span><span class="p">(</span>
-<span class="w">    </span><span class="n">tipTimeViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">TipTimeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">tipViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">TipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">(),</span>
 <span class="w">    </span><span class="n">startViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">StartViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">(),</span><span class="w"> </span><span class="c1">// ADD THIS LINE</span>
 <span class="w">    </span><span class="n">navController</span><span class="p">:</span><span class="w"> </span><span class="n">NavHostController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNavController</span><span class="p">()</span>
 <span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1597,9 +1599,9 @@
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="n">composable</span><span class="p">(</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Routes</span><span class="p">.</span><span class="na">EditTip</span><span class="p">.</span><span class="na">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">TipTimeEditScreen</span><span class="p">(</span>
-<span class="w">                </span><span class="n">tipTimeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipTimeViewModel</span><span class="p">,</span>
+<span class="w">                </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TipViewModel</span><span class="p">,</span>
 <span class="w">                </span><span class="n">onNextButtonClicked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                    </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">saveTipCalculation</span><span class="p">()</span>
+<span class="w">                    </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">saveTip</span><span class="p">()</span>
 <span class="w">                    </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TipResult</span><span class="p">.</span><span class="na">name</span><span class="p">)</span>
 <span class="w">                </span><span class="p">},</span>
 <span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
@@ -1610,7 +1612,7 @@
 <span class="w">        </span><span class="c1">// Rest of the navigation graph</span>
 <span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>Note how in the <code>onNextButtonClicked</code> lambda of the <code>TipTimeEditScreen</code>, we call the <code>saveTipCalculation</code> method before navigating to the <code>TipResult</code> screen.</p>
+<p>Note how in the <code>onNextButtonClicked</code> lambda of the <code>TipTimeEditScreen</code>, we call the <code>saveTip</code> method before navigating to the <code>TipResult</code> screen.</p>
 <p>This should be enough. Check that everything is working fine by running the app. You should be able to save tip calculations and see them listed in the start screen.</p>
 <p>However, when you open a tip element, it does not show the details of the tip. We will solve it in the next point.</p>
 <h2 id="9-edit-tips">9. Edit tips</h2>
@@ -1637,12 +1639,18 @@
 <span class="normal">18</span>
 <span class="normal">19</span>
 <span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//Routes.kt</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//Routes.kt</span>
 
-<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Routes</span><span class="p">(</span><span class="nd">@StringRes</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">Start</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">app_name</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Start"</span><span class="p">),</span>
-<span class="w">    </span><span class="n">EditTip</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">edit_tip</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EditTip"</span><span class="p">),</span>
-<span class="w">    </span><span class="n">TipResult</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">tip_result</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TipResult"</span><span class="p">);</span>
+<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Routes</span><span class="p">(</span><span class="nd">@StringRes</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Start</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">app_name</span><span class="p">),</span>
+<span class="w">    </span><span class="n">EditTip</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">edit_tip</span><span class="p">),</span>
+<span class="w">    </span><span class="n">TipResult</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">tip_result</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span>
+<span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span>
 
 <span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="err">{</span>
 <span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">TIP_ID_ARG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"tipId"</span>
@@ -1659,7 +1667,7 @@
 <span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">createRouteFor</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">route</span><span class="s">/</span><span class="si">$</span><span class="n">id</span><span class="s">"</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>This code still maintains the string resource for the title, but now also includes a <code>route</code> property for each enum value. The <code>withArg</code> method constructs a route pattern that includes a placeholder for the tip ID, while the <code>createRouteFor</code> method generates a concrete route by substituting the placeholder with an actual tip ID.</p>
+<p>This code still maintains the string resource for the title, but now also includes a <code>route</code> string for each enum value. The <code>withArg</code> method constructs a route pattern that includes a placeholder for the tip ID, while the <code>createRouteFor</code> method generates a concrete route by substituting the placeholder with an actual tip ID.</p>
 <p>In the <code>TipTimeLayout</code> composable, modify the <code>currentScreen</code> variable to use the new route property:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -1739,9 +1747,9 @@
 <span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStackEntry</span><span class="w"> </span><span class="o">-&gt;</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tipId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backStackEntry</span><span class="p">.</span><span class="na">arguments</span><span class="o">?.</span><span class="na">getInt</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TIP_ID_ARG</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
 <span class="w">    </span><span class="n">TipTimeEditScreen</span><span class="p">(</span>
-<span class="w">        </span><span class="n">tipTimeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipTimeViewModel</span><span class="p">,</span>
+<span class="w">        </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TipViewModel</span><span class="p">,</span>
 <span class="w">        </span><span class="n">onNextButtonClicked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">saveTipCalculation</span><span class="p">()</span>
+<span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">saveTip</span><span class="p">()</span>
 <span class="w">            </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TipResult</span><span class="p">.</span><span class="na">route</span><span class="p">)</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="n">tipId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipId</span><span class="p">,</span>
@@ -1767,18 +1775,22 @@
 <span class="normal">12</span>
 <span class="normal">13</span>
 <span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">fun</span><span class="w"> </span><span class="nf">TipTimeEditScreen</span><span class="p">(</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipTimeEditScreen.kt</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TipTimeEditScreen</span><span class="p">(</span>
 <span class="w">    </span><span class="n">onNextButtonClicked</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
 <span class="w">    </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
-<span class="w">    </span><span class="n">tipTimeViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">TipTimeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">tipViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">TipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">(),</span>
 <span class="w">    </span><span class="n">tipId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
 <span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Use LaunchedEffect to load the tip when the screen is first displayed</span>
 <span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">tipId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tipId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">tipId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Assuming 0 is not a valid ID</span>
-<span class="w">            </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">loadTipById</span><span class="p">(</span><span class="n">tipId</span><span class="p">)</span>
+<span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">loadTipById</span><span class="p">(</span><span class="n">tipId</span><span class="p">)</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">resetTip</span><span class="p">()</span><span class="w"> </span><span class="c1">// Optional: Clear fields for a new tip</span>
+<span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">resetTip</span><span class="p">()</span><span class="w"> </span><span class="c1">// Optional: Clear fields for a new tip</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="c1">// Rest of the composable code</span>
@@ -1789,7 +1801,7 @@
 <p><code>LaunchedEffect</code> is a composable function in Jetpack Compose that allows you to run suspend functions or side effects in response to changes in the composition. It is typically used to perform actions that should occur when a specific key or set of keys change.<br>
 <a href="https://developer.android.com/reference/kotlin/androidx/compose/runtime/package-summary#LaunchedEffect(kotlin.Any,kotlin.coroutines.SuspendFunction1)">LaunchedEffect</a></p>
 </div>
-<p>Another modification is done in the Next button click lambda to call the <code>saveTipCalculation</code> method:</p>
+<p>Another modification is done in the Next button click lambda to call the <code>saveTip</code> method:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -1818,7 +1830,7 @@
 <span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="n">buttonText</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>Finally, in the <code>TipTimeViewModel</code>, we need new methods to load a tip by its ID and reset or update the tip fields.</p>
+<p>Finally, in the <code>TipViewModel</code>, we need new methods to load a tip by its ID and reset or update the tip fields.</p>
 <p>First, add a new property to hold the currently loaded tip:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">currentTipId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
 </code></pre></div></td></tr></tbody></table></div>
@@ -1869,7 +1881,7 @@
 <a href="https://kotlinlang.org/docs/scope-functions.html#let">let function</a><br>
 <a href="https://kotlinlang.org/docs/scope-functions.html">Scope functions</a></p>
 </div>
-<p>The <code>saveTipCalculation</code> method is modified to handle both insert and update operations based on whether a tip is being edited or created, depending on the value of <code>currentTipId</code>:</p>
+<p>The <code>saveTip</code> method is modified to handle both insert and update operations based on whether a tip is being edited or created, depending on the value of <code>currentTipId</code>:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -1886,7 +1898,7 @@
 <span class="normal">14</span>
 <span class="normal">15</span>
 <span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">fun</span><span class="w"> </span><span class="nf">saveTipCalculation</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">fun</span><span class="w"> </span><span class="nf">saveTip</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Launch a coroutine in the ViewModel's scope</span>
 <span class="w">    </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">tip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tip</span><span class="p">(</span>
@@ -1943,7 +1955,7 @@
 <span class="w">    </span><span class="n">floatingActionButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">// Add a FAB only on the Start screen</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">currentScreen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Routes</span><span class="p">.</span><span class="na">Start</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">.</span><span class="na">FloatingActionButton</span><span class="p">(</span>
+<span class="w">            </span><span class="n">FloatingActionButton</span><span class="p">(</span><span class="w"> </span><span class="c1">//androidx.compose.material3</span>
 <span class="w">                </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">EditTip</span><span class="p">.</span><span class="na">createRouteFor</span><span class="p">(</span><span class="m">0</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
 <span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">Icon</span><span class="p">(</span>
@@ -1977,7 +1989,7 @@
 <span class="w">    </span><span class="n">Spacer</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
 <span class="w">    </span><span class="n">OutlinedButton</span><span class="p">(</span>
 <span class="w">        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">deleteTip</span><span class="p">()</span>
+<span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">deleteTip</span><span class="p">()</span>
 <span class="w">            </span><span class="n">backNavitation</span><span class="p">()</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
@@ -2014,9 +2026,9 @@
 <span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStackEntry</span><span class="w"> </span><span class="o">-&gt;</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tipId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backStackEntry</span><span class="p">.</span><span class="na">arguments</span><span class="o">?.</span><span class="na">getInt</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TIP_ID_ARG</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
 <span class="w">    </span><span class="n">TipTimeEditScreen</span><span class="p">(</span>
-<span class="w">        </span><span class="n">tipTimeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipTimeViewModel</span><span class="p">,</span>
+<span class="w">        </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TipViewModel</span><span class="p">,</span>
 <span class="w">        </span><span class="n">onNextButtonClicked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">saveTipCalculation</span><span class="p">()</span>
+<span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">saveTip</span><span class="p">()</span>
 <span class="w">            </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TipResult</span><span class="p">.</span><span class="na">route</span><span class="p">)</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="n">backNavigation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">navController</span><span class="p">.</span><span class="na">navigateUp</span><span class="p">()</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="c1">//ADD THIS LINE</span>
@@ -2040,7 +2052,7 @@
 <span class="w">    </span><span class="n">backNavigation</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span><span class="w"> </span><span class="c1">// ADD THIS LINE</span>
 <span class="w">    </span><span class="p">...</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>Finally, implement the <code>deleteTip</code> method in the <code>TipTimeViewModel</code>:</p>
+<p>Finally, implement the <code>deleteTip</code> method in the <code>TipViewModel</code>:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -2054,7 +2066,7 @@
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipTimeViewModel.kt</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipViewModel.kt</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">deleteTip</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tipId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">currentTipId</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="c1">// If no current tip, do nothing</span>
@@ -2095,9 +2107,9 @@
 <span class="w">    </span><span class="c1">// Use LaunchedEffect to load the tip when the screen is first displayed</span>
 <span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">tipId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tipId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">tipId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Assuming 0 is not a valid ID</span>
-<span class="w">            </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">loadOrKeepTip</span><span class="p">(</span><span class="n">tipId</span><span class="p">)</span><span class="w">  </span><span class="c1">//CHANGE THIS</span>
+<span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">loadOrKeepTip</span><span class="p">(</span><span class="n">tipId</span><span class="p">)</span><span class="w">  </span><span class="c1">//CHANGE THIS</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="c1">//tipTimeViewModel.resetTip() // DELETE THIS</span>
+<span class="w">            </span><span class="c1">//tipViewModel.resetTip() // DELETE THIS</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="p">...</span>
@@ -2134,7 +2146,7 @@
 <span class="n">floatingActionButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">currentScreen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Routes</span><span class="p">.</span><span class="na">Start</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">.</span><span class="na">FloatingActionButton</span><span class="p">(</span>
-<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">resetTip</span><span class="p">()</span><span class="w"> </span><span class="c1">//ADD THIS</span>
+<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">resetTip</span><span class="p">()</span><span class="w"> </span><span class="c1">//ADD THIS</span>
 <span class="w">                </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">EditTip</span><span class="p">.</span><span class="na">createRouteFor</span><span class="p">(</span><span class="m">0</span><span class="p">))</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">)</span>
@@ -2143,10 +2155,10 @@
 
 <span class="w">    </span><span class="n">composable</span><span class="p">(</span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Routes</span><span class="p">.</span><span class="na">TipResult</span><span class="p">.</span><span class="na">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">TipTimeResultScreen</span><span class="p">(</span>
-<span class="w">                </span><span class="n">tipTimeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipTimeViewModel</span><span class="p">,</span>
+<span class="w">                </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TipViewModel</span><span class="p">,</span>
 <span class="w">                </span><span class="n">onBackButtonClicked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">Start</span><span class="p">.</span><span class="na">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="n">popUpTo</span><span class="p">(</span><span class="m">0</span><span class="p">)}</span>
-<span class="w">                    </span><span class="n">tipTimeViewModel</span><span class="p">.</span><span class="na">resetTip</span><span class="p">()</span><span class="w"> </span><span class="c1">//ADD THIS</span>
+<span class="w">                    </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">resetTip</span><span class="p">()</span><span class="w"> </span><span class="c1">//ADD THIS</span>
 <span class="w">                    </span><span class="p">},</span>
 <span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
 <span class="w">                    </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
@@ -2161,7 +2173,7 @@
 <span class="normal">5</span>
 <span class="normal">6</span>
 <span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipTimeViewModel.kt</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipViewModel.kt</span>
 
 <span class="c1">//ADD THIS FUNCTION</span>
 <span class="kd">fun</span><span class="w"> </span><span class="nf">loadOrKeepTip</span><span class="p">(</span><span class="n">tipId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -2185,7 +2197,7 @@
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipTimeViewModel.kt</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">//TipViewModel.kt</span>
 
 <span class="c1">//MODIFY THIS FUNCTION</span>
 <span class="kd">fun</span><span class="w"> </span><span class="nf">deleteTip</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
