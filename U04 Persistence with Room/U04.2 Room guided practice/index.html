@@ -1599,7 +1599,7 @@
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="n">composable</span><span class="p">(</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Routes</span><span class="p">.</span><span class="na">EditTip</span><span class="p">.</span><span class="na">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">TipTimeEditScreen</span><span class="p">(</span>
-<span class="w">                </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TipViewModel</span><span class="p">,</span>
+<span class="w">                </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipViewModel</span><span class="p">,</span>
 <span class="w">                </span><span class="n">onNextButtonClicked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">saveTip</span><span class="p">()</span>
 <span class="w">                    </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TipResult</span><span class="p">.</span><span class="na">name</span><span class="p">)</span>
@@ -1747,7 +1747,7 @@
 <span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStackEntry</span><span class="w"> </span><span class="o">-&gt;</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tipId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backStackEntry</span><span class="p">.</span><span class="na">arguments</span><span class="o">?.</span><span class="na">getInt</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TIP_ID_ARG</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
 <span class="w">    </span><span class="n">TipTimeEditScreen</span><span class="p">(</span>
-<span class="w">        </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TipViewModel</span><span class="p">,</span>
+<span class="w">        </span><span class="n">tipViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipViewModel</span><span class="p">,</span>
 <span class="w">        </span><span class="n">onNextButtonClicked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">saveTip</span><span class="p">()</span>
 <span class="w">            </span><span class="n">navController</span><span class="p">.</span><span class="na">navigate</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">TipResult</span><span class="p">.</span><span class="na">route</span><span class="p">)</span>
@@ -1990,7 +1990,7 @@
 <span class="w">    </span><span class="n">OutlinedButton</span><span class="p">(</span>
 <span class="w">        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">tipViewModel</span><span class="p">.</span><span class="na">deleteTip</span><span class="p">()</span>
-<span class="w">            </span><span class="n">backNavitation</span><span class="p">()</span>
+<span class="w">            </span><span class="n">backNavigation</span><span class="p">()</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
 <span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1998,7 +1998,7 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>We are calling a the backNavigation lambda to return to the previous screen after deleting the tip, but we need to passit as argument from the TipTimeLayout:</p>
+<p>We are calling a the <code>backNavigation</code> lambda to return to the previous screen after deleting the tip, but we need to passit as argument from the TipTimeLayout:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
